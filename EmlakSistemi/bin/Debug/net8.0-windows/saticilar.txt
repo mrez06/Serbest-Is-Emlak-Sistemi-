@@ -1,6 +1,6 @@
 ﻿1|Əli|Məmmədov|050 111 22 33|Bakı|Mənzil sahibi
 2|Rəşad|Əliyev|055 222 33 44|Bakı|Villa sahibi
-3|Nigar|Hüseynova|070 333 44 55|Quba|Bağ evi sahibi
+3|Nigar|Hüseynova|awdawd|Quba|Bağ evi sahibi
 4|Elvin|Quliyev|051 444 55 66|Sumqayıt|Yeni tikili
 5|Sevinc|Kərimova|050 555 66 77|Gəncə|
 6|Orxan|İsmayılov|055 666 77 88|Bakı|Penthaus sahibi

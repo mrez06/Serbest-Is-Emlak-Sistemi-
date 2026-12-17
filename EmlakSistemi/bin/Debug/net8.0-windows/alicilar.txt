@@ -3,3 +3,5 @@
 3|Tural|Həsənli|051 900 33 44|Sumqayıt|90000|Mənzil|Yeni tikili
 4|Aysel|Rzayeva|070 900 44 55|Quba|140000|Həyət evi|Bağlı ev
 5|Murad|Süleymanov|055 900 55 66|Bakı|500000|Fərqi yoxdur|
+6|dawda|dawdaw|adwadw|awdawd|54156|Fərqi yoxdur|wdawd
+7|dawda|dawdaw|adwadw|awdawd|-845|Fərqi yoxdur|wdawd

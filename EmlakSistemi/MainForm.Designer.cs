@@ -280,6 +280,26 @@ namespace EmlakSistemi
             txtAxtar.TextChanged += txtAxtar_TextChanged;
             panelEvFiltr.Controls.Add(txtAxtar);
 
+            // Xana yoxlaması: hərf/rəqəm yazılarkən qadağan və ErrorProvider xəbərdarlığı
+            txtTelefon.KeyPress += Telefon_KeyPress;
+            txtTelefon.TextChanged += Telefon_TextChanged;
+            txtSTel.KeyPress += Telefon_KeyPress;
+            txtSTel.TextChanged += Telefon_TextChanged;
+            txtATel.KeyPress += Telefon_KeyPress;
+            txtATel.TextChanged += Telefon_TextChanged;
+
+            txtSahe.KeyPress += Rakam_KeyPress;
+            txtSahe.TextChanged += Rakam_TextChanged;
+            txtQiymet.KeyPress += Rakam_KeyPress;
+            txtQiymet.TextChanged += Rakam_TextChanged;
+            txtAButce.KeyPress += Rakam_KeyPress;
+            txtAButce.TextChanged += Rakam_TextChanged;
+
+            txtSAd.KeyPress += Ad_KeyPress;
+            txtSSoyad.KeyPress += Ad_KeyPress;
+            txtAAd.KeyPress += Ad_KeyPress;
+            txtASoyad.KeyPress += Ad_KeyPress;
+
             lblFiltrNovu.AutoSize = true;
             lblFiltrNovu.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblFiltrNovu.ForeColor = navy;

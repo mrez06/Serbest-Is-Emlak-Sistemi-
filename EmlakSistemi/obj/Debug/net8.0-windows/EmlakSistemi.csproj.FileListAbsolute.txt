@@ -46,4 +46,15 @@ C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild2\EmlakSistemi.runtimeconfig
 C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild2\EmlakSistemi.dll
 C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild2\EmlakSistemi.pdb
 C:\Users\USER\Downloads\EmlakSistemi\EmlakSistemi\obj\Debug\net8.0-windows\EmlakSistemi.MainForm.resources
-C:\Users\USER\Downloads\EmlakSistemi\EmlakSistemi\obj\Debug\net8.0-windows\EmlakSis.3DD69FB5.Up2Date
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\Sekiller\ev1.jpg
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\Sekiller\ev2.jpg
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\Sekiller\ev3.jpg
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\Sekiller\ev4.jpg
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\Sekiller\ev5.jpg
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\Sekiller\ev6.jpg
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\Sekiller\OXU_MENI.txt
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\EmlakSistemi.exe
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\EmlakSistemi.deps.json
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\EmlakSistemi.runtimeconfig.json
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\EmlakSistemi.dll
+C:\Users\USER\AppData\Local\Temp\opencode\emlakbuild3\EmlakSistemi.pdb

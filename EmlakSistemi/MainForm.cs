@@ -22,11 +22,14 @@ namespace EmlakSistemi
         Alici secilenAlici = null;
         bool yuklenir = true;        // form açılarkən hadisələri dayandırır
         int komissiyaFaiz = 3;       // agentliyin gəliri: satılan evin 3%-i
+        ErrorProvider xeta = new ErrorProvider();   // xanaların yanında qırmızı xəta işarəsi göstərir
 
         public MainForm(string istifadeci)
         {
             InitializeComponent();
             lblIstifadeci.Text = "İstifadəçi: " + istifadeci;
+            xeta.ContainerControl = this;
+            xeta.BlinkStyle = ErrorBlinkStyle.NeverBlink;
         }
 
         // ============================================================
@@ -643,6 +646,7 @@ namespace EmlakSistemi
         // ---------- Seçilmiş evin məlumatlarını formaya yaz ----------
         void FormuDoldur(Ev ev)
         {
+            ButunXetalariSil();
             txtBasliq.Text = ev.Basliq;
             cmbNovu.Text = ev.Novu;
             txtSeher.Text = ev.Seher;
@@ -705,25 +709,43 @@ namespace EmlakSistemi
         // ---------- Ev formasındakı məlumatları yoxla və Ev obyektinə yaz ----------
         bool YoxlaVeOxu(Ev ev)
         {
+            ButunXetalariSil();
+            bool duzgundur = true;
+
             if (txtBasliq.Text.Trim() == "")
             {
-                MessageBox.Show("Başlıq boş ola bilməz!");
-                return false;
+                xeta.SetError(txtBasliq, "Başlıq boş ola bilməz.");
+                duzgundur = false;
             }
-            int sahe, qiymet;
-            if (!int.TryParse(txtSahe.Text, out sahe) || !int.TryParse(txtQiymet.Text, out qiymet))
+            int sahe = 0, qiymet = 0;
+            if (!int.TryParse(txtSahe.Text.Trim(), out sahe) || sahe <= 0)
             {
-                MessageBox.Show("Sahə və qiymət rəqəm olmalıdır!");
-                return false;
+                xeta.SetError(txtSahe, "Sahə müsbət rəqəm olmalıdır.");
+                duzgundur = false;
+            }
+            if (!int.TryParse(txtQiymet.Text.Trim(), out qiymet) || qiymet <= 0)
+            {
+                xeta.SetError(txtQiymet, "Qiymət müsbət rəqəm olmalıdır.");
+                duzgundur = false;
+            }
+            if (!TelefonDuzgundur(txtTelefon.Text))
+            {
+                xeta.SetError(txtTelefon, "Telefon düzgün deyil: ən azı 7 rəqəm, yalnız rəqəm və + - ( ) işarələri.");
+                duzgundur = false;
             }
             if (cmbSatici.SelectedIndex < 0)
             {
-                MessageBox.Show("Satıcı seçilməlidir!\nSatıcı yoxdursa «Satıcılar» bölməsində əlavə edin.");
-                return false;
+                xeta.SetError(cmbSatici, "Satıcı seçilməlidir. Yoxdursa «Satıcılar» bölməsində əlavə edin.");
+                duzgundur = false;
             }
             if (cmbStatus.Text == "Satılıb" && cmbAlici.SelectedIndex < 0)
             {
-                MessageBox.Show("«Satılıb» statusu üçün alıcı seçilməlidir!\nAlıcı yoxdursa «Alıcılar» bölməsində əlavə edin.");
+                xeta.SetError(cmbAlici, "«Satılıb» statusu üçün alıcı seçilməlidir. Yoxdursa «Alıcılar» bölməsində əlavə edin.");
+                duzgundur = false;
+            }
+            if (!duzgundur)
+            {
+                MessageBox.Show("Zəhmət olmasa qırmızı işarəli xanaları düzəldin!");
                 return false;
             }
 
@@ -843,6 +865,7 @@ namespace EmlakSistemi
         // ---------- Ev formasını təmizlə ----------
         void FormuTemizle()
         {
+            ButunXetalariSil();
             txtBasliq.Clear();
             txtSeher.Clear();
             txtUnvan.Clear();
@@ -994,6 +1017,7 @@ namespace EmlakSistemi
 
         void SaticiFormuDoldur(Satici s)
         {
+            ButunXetalariSil();
             txtSAd.Text = s.Ad;
             txtSSoyad.Text = s.Soyad;
             txtSTel.Text = s.Telefon;
@@ -1004,6 +1028,7 @@ namespace EmlakSistemi
         void SaticiFormuTemizle()
         {
             secilenSatici = null;
+            ButunXetalariSil();
             txtSAd.Clear();
             txtSSoyad.Clear();
             txtSTel.Clear();
@@ -1014,14 +1039,27 @@ namespace EmlakSistemi
 
         bool YoxlaSatici(Satici s)
         {
-            if (txtSAd.Text.Trim() == "" || txtSSoyad.Text.Trim() == "")
+            ButunXetalariSil();
+            bool duzgundur = true;
+
+            if (txtSAd.Text.Trim() == "")
             {
-                MessageBox.Show("Ad və soyad boş ola bilməz!");
-                return false;
+                xeta.SetError(txtSAd, "Ad boş ola bilməz.");
+                duzgundur = false;
             }
-            if (txtSTel.Text.Trim() == "")
+            if (txtSSoyad.Text.Trim() == "")
             {
-                MessageBox.Show("Telefon boş ola bilməz!");
+                xeta.SetError(txtSSoyad, "Soyad boş ola bilməz.");
+                duzgundur = false;
+            }
+            if (!TelefonDuzgundur(txtSTel.Text))
+            {
+                xeta.SetError(txtSTel, "Telefon düzgün deyil: ən azı 7 rəqəm, yalnız rəqəm və + - ( ) işarələri.");
+                duzgundur = false;
+            }
+            if (!duzgundur)
+            {
+                MessageBox.Show("Zəhmət olmasa qırmızı işarəli xanaları düzəldin!");
                 return false;
             }
 
@@ -1215,6 +1253,7 @@ namespace EmlakSistemi
 
         void AliciFormuDoldur(Alici a)
         {
+            ButunXetalariSil();
             txtAAd.Text = a.Ad;
             txtASoyad.Text = a.Soyad;
             txtATel.Text = a.Telefon;
@@ -1227,6 +1266,7 @@ namespace EmlakSistemi
         void AliciFormuTemizle()
         {
             secilenAlici = null;
+            ButunXetalariSil();
             txtAAd.Clear();
             txtASoyad.Clear();
             txtATel.Clear();
@@ -1239,21 +1279,38 @@ namespace EmlakSistemi
 
         bool YoxlaAlici(Alici a)
         {
-            if (txtAAd.Text.Trim() == "" || txtASoyad.Text.Trim() == "")
+            ButunXetalariSil();
+            bool duzgundur = true;
+
+            if (txtAAd.Text.Trim() == "")
             {
-                MessageBox.Show("Ad və soyad boş ola bilməz!");
-                return false;
+                xeta.SetError(txtAAd, "Ad boş ola bilməz.");
+                duzgundur = false;
             }
-            if (txtATel.Text.Trim() == "")
+            if (txtASoyad.Text.Trim() == "")
             {
-                MessageBox.Show("Telefon boş ola bilməz!");
-                return false;
+                xeta.SetError(txtASoyad, "Soyad boş ola bilməz.");
+                duzgundur = false;
+            }
+            if (!TelefonDuzgundur(txtATel.Text))
+            {
+                xeta.SetError(txtATel, "Telefon düzgün deyil: ən azı 7 rəqəm, yalnız rəqəm və + - ( ) işarələri.");
+                duzgundur = false;
             }
 
+            // Büdcə boş ola bilər; doldurulubsa mənfi olmamalı və rəqəm olmalıdır
             int butce = 0;
-            if (txtAButce.Text.Trim() != "" && !int.TryParse(txtAButce.Text.Trim(), out butce))
+            if (txtAButce.Text.Trim() != "")
             {
-                MessageBox.Show("Büdcə rəqəm olmalıdır!");
+                if (!int.TryParse(txtAButce.Text.Trim(), out butce) || butce < 0)
+                {
+                    xeta.SetError(txtAButce, "Büdcə mənfi ola bilməz, yalnız rəqəm yazın.");
+                    duzgundur = false;
+                }
+            }
+            if (!duzgundur)
+            {
+                MessageBox.Show("Zəhmət olmasa qırmızı işarəli xanaları düzəldin!");
                 return false;
             }
 
@@ -1513,6 +1570,102 @@ namespace EmlakSistemi
             cmbSirala.SelectedIndex = 0;
             yuklenir = false;
             SiyahiniGoster();
+        }
+
+        // ============================================================
+        //  XANA YOXLAMASI VƏ ERROR PROVIDER (qırmızı xəta işarəsi)
+        // ============================================================
+        // Bütün xanalardakı xəta işarələrini silir
+        void ButunXetalariSil()
+        {
+            Control[] xanalar = {
+                txtBasliq, txtSeher, txtUnvan, txtSahe, txtQiymet, txtTelefon,
+                txtSAd, txtSSoyad, txtSTel, txtAAd, txtASoyad, txtATel, txtAButce,
+                cmbSatici, cmbAlici
+            };
+            foreach (Control c in xanalar)
+                xeta.SetError(c, "");
+        }
+
+        // Telefondakı bütün simvollar rəqəm və ya + - ( ) boşluqdur?
+        bool TelefonSimvollariDuzgundur(string metn)
+        {
+            foreach (char c in metn)
+                if (!char.IsDigit(c) && " +-()".IndexOf(c) < 0) return false;
+            return true;
+        }
+
+        // Telefon düzgündür: yalnız icazəli simvollar və ən azı 7 rəqəm
+        bool TelefonDuzgundur(string metn)
+        {
+            if (!TelefonSimvollariDuzgundur(metn)) return false;
+            int reqem = 0;
+            foreach (char c in metn)
+                if (char.IsDigit(c)) reqem++;
+            return reqem >= 7;
+        }
+
+        // Telefon xanalarına hərf yazmaq olmaz (yalnız rəqəm və + - ( ) boşluq)
+        private void Telefon_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar)) return;
+            if (char.IsDigit(e.KeyChar) || " +-()".IndexOf(e.KeyChar) >= 0)
+            {
+                xeta.SetError((Control)sender, "");
+                return;
+            }
+            e.Handled = true;   // hərfi qəbul etmirik
+            xeta.SetError((Control)sender, "Telefon nömrəsində hərf ola bilməz! Yalnız rəqəm, boşluq və + - ( ) yazın.");
+        }
+
+        // Yapışdırma və s. ilə hərf düşərsə dərhal xəta göstəririk
+        private void Telefon_TextChanged(object sender, EventArgs e)
+        {
+            TextBox tb = (TextBox)sender;
+            if (tb.Text.Trim() == "")
+                xeta.SetError(tb, "");
+            else if (!TelefonSimvollariDuzgundur(tb.Text))
+                xeta.SetError(tb, "Telefon nömrəsində hərf ola bilməz! Yalnız rəqəm, boşluq və + - ( ) yazın.");
+            else
+                xeta.SetError(tb, "");
+        }
+
+        // Rəqəm xanalarına (sahə, qiymət, büdcə) yalnız rəqəm yazmaq olar
+        private void Rakam_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar) || char.IsDigit(e.KeyChar))
+            {
+                xeta.SetError((Control)sender, "");
+                return;
+            }
+            e.Handled = true;
+            xeta.SetError((Control)sender, "Bu xanaya yalnız rəqəm yazmaq olar!");
+        }
+
+        // Yapışdırma ilə səhv mətn düşərsə xəta işarəsi göstəririk
+        private void Rakam_TextChanged(object sender, EventArgs e)
+        {
+            TextBox tb = (TextBox)sender;
+            int deyer;
+            if (tb.Text.Trim() == "")
+                xeta.SetError(tb, "");
+            else if (!int.TryParse(tb.Text.Trim(), out deyer) || deyer < 0)
+                xeta.SetError(tb, "Yalnız mənfi olmayan rəqəm yazılmalıdır!");
+            else
+                xeta.SetError(tb, "");
+        }
+
+        // Ad və soyad xanalarına rəqəm yazmaq olmaz (hərf, boşluq, - və ' olar)
+        private void Ad_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar)) return;
+            if (char.IsLetter(e.KeyChar) || e.KeyChar == ' ' || e.KeyChar == '-' || e.KeyChar == '\'')
+            {
+                xeta.SetError((Control)sender, "");
+                return;
+            }
+            e.Handled = true;
+            xeta.SetError((Control)sender, "Ad və soyadda rəqəm və simvol ola bilməz!");
         }
 
         // ============================================================
