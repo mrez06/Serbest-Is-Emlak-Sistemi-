@@ -1,0 +1,5 @@
+﻿1|Kamran|Nəsirov|055 900 11 22|Bakı|200000|Mənzil|3 otaqlı, mərkəzdə
+2|Leyla|Əhmədova|050 900 22 33|Bakı|700000|Villa|Dənizə yaxın
+3|Tural|Həsənli|051 900 33 44|Sumqayıt|90000|Mənzil|Yeni tikili
+4|Aysel|Rzayeva|070 900 44 55|Quba|140000|Həyət evi|Bağlı ev
+5|Murad|Süleymanov|055 900 55 66|Bakı|500000|Fərqi yoxdur|

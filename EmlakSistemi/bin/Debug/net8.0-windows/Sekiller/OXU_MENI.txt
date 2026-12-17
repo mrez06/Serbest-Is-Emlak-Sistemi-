@@ -1,0 +1,2 @@
+Bu qovluga ev sekillerini (jpg/png) qoyun.
+Numune evler ucun adlar: ev1.jpg, ev2.jpg, ev3.jpg, ev4.jpg, ev5.jpg, ev6.jpg

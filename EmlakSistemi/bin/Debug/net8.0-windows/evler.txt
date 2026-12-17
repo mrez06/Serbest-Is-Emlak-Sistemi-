@@ -1,0 +1,7 @@
+﻿1|Müasir 3 otaqlı mənzil|Mənzil|Bakı|Nəsimi r., 28 May küç.|3|95|185000|050 111 22 33|Satılır|ev1.jpg|Təmirli, mərkəzdə, metroya yaxın.
+2|Dənizkənarı villa|Villa|Bakı|Mərdəkan qəs.|6|320|650000|055 222 33 44|Satılır|ev2.jpg|Hovuzlu, geniş həyət, dəniz mənzərəsi.
+3|Bağ evi|Həyət evi|Quba|Quba şəhəri|4|150|120000|070 333 44 55|Satılır|ev3.jpg|Meyvə bağı, təmiz hava, sənədləri hazırdır.
+4|2 otaqlı yeni tikili|Mənzil|Sumqayıt|9-cu mikrorayon|2|62|78000|051 444 55 66|Satılıb|ev4.jpg|Kupça var, ipoteka mümkündür.
+5|İkimərtəbəli həyət evi|Həyət evi|Gəncə|Kapaz r.|5|210|230000|050 555 66 77|Satılır|ev5.jpg|Qaraj, qazlaşdırılıb, təmirlidir.
+6|Lüks penthaus|Mənzil|Bakı|Yasamal r.|4|180|420000|055 666 77 88|Satılır|ev6.jpg|Panorama mənzərə, 2 qaraj yeri.
+7|Müasir 3 otaqlı mənzil|Mənzil|Bakı|Nəsimi r., 28 May küç.|3|95|185000|050 111 22 33|Satılır|ev1.jpg|Təmirli, mərkəzdə, metroya yaxın.
