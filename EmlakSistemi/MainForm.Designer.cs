@@ -193,10 +193,10 @@ namespace EmlakSistemi
             NavButton(btnNavSaticilar, "👤   Satıcılar", 76);
             NavButton(btnNavAlicilar, "🛒   Alıcılar", 120);
             NavButton(btnNavSatilanlar, "✅   Satılanlar", 164);
-            btnNavEvler.Click += (s, e) => SehifeGoster(0);
-            btnNavSaticilar.Click += (s, e) => SehifeGoster(1);
-            btnNavAlicilar.Click += (s, e) => SehifeGoster(2);
-            btnNavSatilanlar.Click += (s, e) => SehifeGoster(3);
+            btnNavEvler.Click += btnNavEvler_Click;
+            btnNavSaticilar.Click += btnNavSaticilar_Click;
+            btnNavAlicilar.Click += btnNavAlicilar_Click;
+            btnNavSatilanlar.Click += btnNavSatilanlar_Click;
 
             sepSol.BackColor = Color.FromArgb(230, 234, 240);
             sepSol.Location = new Point(12, 214);

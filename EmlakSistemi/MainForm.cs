@@ -79,6 +79,26 @@ namespace EmlakSistemi
             else SatilanlariGoster();
         }
 
+        private void btnNavEvler_Click(object sender, EventArgs e)
+        {
+            SehifeGoster(0);
+        }
+
+        private void btnNavSaticilar_Click(object sender, EventArgs e)
+        {
+            SehifeGoster(1);
+        }
+
+        private void btnNavAlicilar_Click(object sender, EventArgs e)
+        {
+            SehifeGoster(2);
+        }
+
+        private void btnNavSatilanlar_Click(object sender, EventArgs e)
+        {
+            SehifeGoster(3);
+        }
+
         // Bütün siyahıları və kartları yenidən qurur (hər hansı dəyişiklikdən sonra)
         void MelumatlariYenile()
         {
